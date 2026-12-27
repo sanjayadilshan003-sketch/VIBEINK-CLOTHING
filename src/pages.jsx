@@ -1,0 +1,116 @@
+import { useState } from 'react'
+import { BRAND, PRODUCTS, lkr, waLink } from './data'
+import { Grid, Photo, Instagram, primary, ghost, h2, wrap } from './components'
+
+export function Home() {
+  return <>
+    <section className="mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:grid-cols-12 lg:items-end">
+      <div className="lg:col-span-7">
+        <h1 className="font-display uppercase leading-[.92]">
+          <span className="block text-[27vw] lg:text-[13rem]">Vibe</span>
+          <span className="outline-type block text-[27vw] lg:text-[13rem]">Ink</span>
+        </h1>
+        <p className="mt-6 max-w-md text-2xl font-extrabold">WEAR YOUR VIBE. OWN YOUR STYLE.</p>
+        <div className="mt-8 flex flex-wrap gap-3"><a href="#/shop" className={primary}>Shop the collection</a><a href="#/about" className={ghost}>Our story</a></div>
+      </div>
+      <Photo label="Campaign hero photo" className="aspect-[3/4] lg:col-span-5" />
+    </section>
+    <div className="overflow-hidden bg-lime py-3 text-black" aria-hidden="true">
+      <div className="marquee flex w-max font-display text-2xl uppercase">{[0, 1].map(i => <span key={i} className="whitespace-pre">{'Wear your vibe. Own your style.     '.repeat(4)}</span>)}</div>
+    </div>
+    <section className={wrap}>
+      <div className="mb-10 flex items-end justify-between gap-4"><h2 className={h2}>The line-up</h2><a href="#/shop" className="font-semibold underline hover:text-lime">View all</a></div>
+      <Grid items={PRODUCTS.slice(0, 4)} />
+    </section>
+    <Instagram />
+  </>
+}
+
+export function Shop() {
+  const [cat, setCat] = useState('All')
+  const [size, setSize] = useState('')
+  const [sort, setSort] = useState('featured')
+  const items = PRODUCTS.filter(p => (cat === 'All' || p.category === cat) && (!size || p.sizes.includes(size)))
+  if (sort !== 'featured') items.sort((a, b) => sort === 'low' ? a.price - b.price : b.price - a.price)
+  const select = 'border border-white/30 bg-black px-3 py-2'
+  return (
+    <section className={wrap}>
+      <h1 className={h2}>Shop</h1>
+      <div className="my-8 flex flex-wrap gap-2">
+        {['All', ...new Set(PRODUCTS.map(p => p.category))].map(c =>
+          <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={`cursor-pointer border px-4 py-2 transition-colors ${cat === c ? 'border-lime bg-lime text-black' : 'border-white/30 hover:border-lime'}`}>{c}</button>)}
+        <select aria-label="Filter by size" value={size} onChange={e => setSize(e.target.value)} className={select}>
+          <option value="">All sizes</option>{[...new Set(PRODUCTS.flatMap(p => p.sizes))].map(s => <option key={s}>{s}</option>)}
+        </select>
+        <select aria-label="Sort" value={sort} onChange={e => setSort(e.target.value)} className={select}>
+          <option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option>
+        </select>
+      </div>
+      {items.length ? <Grid items={items} /> : <button className={ghost} onClick={() => { setCat('All'); setSize('') }}>No matches. Clear filters</button>}
+    </section>
+  )
+}
+
+export function Product({ id }) {
+  const p = PRODUCTS.find(x => x.id === id)
+  const [color, setColor] = useState(p?.colors[0].name)
+  const [size, setSize] = useState(p?.sizes.length === 1 ? p.sizes[0] : '')
+  const [qty, setQty] = useState(1)
+  const [shot, setShot] = useState(0)
+  if (!p) return <section className={wrap}><h1 className={h2}>Product not found</h1><a href="#/shop" className={`${primary} mt-8`}>Back to shop</a></section>
+  const message = `Hi VIBEINK! I'd like to order:\n${p.name}\nColour: ${color}\nSize: ${size}\nQty: ${qty}\nTotal: ${lkr(p.price * qty)} (excl. delivery)\n${window.location.href}`
+  const chip = on => `min-w-12 cursor-pointer border px-4 py-3 ${on ? 'border-lime text-lime' : 'border-white/30 hover:border-white'}`
+  return (
+    <section className={`${wrap} grid gap-10 md:grid-cols-2`}>
+      <div>
+        <Photo src={p.images[shot]} label={p.name} className="aspect-[4/5]" />
+        {p.images.length > 1 && <div className="mt-2 flex gap-2">{p.images.map((s, i) => <button key={s} onClick={() => setShot(i)} className="w-20"><Photo src={s} label={`View ${i + 1}`} className="aspect-square" /></button>)}</div>}
+      </div>
+      <div className="self-start md:sticky md:top-24">
+        <a href="#/shop" className="text-neutral-400 hover:text-lime">Back to shop</a>
+        <h1 className="mt-4 font-display text-5xl uppercase md:text-6xl">{p.name}</h1>
+        <p className="mt-3 text-2xl text-lime">{lkr(p.price)}</p>
+        <p className="mt-8 mb-3">Colour: {color}</p>
+        <div className="flex gap-3">{p.colors.map(c => <button key={c.name} aria-label={c.name} aria-pressed={color === c.name} onClick={() => setColor(c.name)} style={{ background: c.hex }} className={`size-10 cursor-pointer rounded-full border border-white/40 ${color === c.name ? 'ring-2 ring-lime ring-offset-4 ring-offset-black' : ''}`} />)}</div>
+        <p className="mt-8 mb-3">Size</p>
+        <div className="flex flex-wrap gap-2">{p.sizes.map(s => <button key={s} aria-pressed={size === s} onClick={() => setSize(s)} className={chip(size === s)}>{s}</button>)}</div>
+        <div className="mt-8 flex items-center gap-4">Quantity
+          <button aria-label="Decrease quantity" className={chip()} onClick={() => setQty(Math.max(1, qty - 1))}>−</button><span>{qty}</span>
+          <button aria-label="Increase quantity" className={chip()} onClick={() => setQty(qty + 1)}>+</button>
+        </div>
+        {size ? <a className={`${primary} mt-8 w-full text-center`} href={waLink(message)} target="_blank" rel="noreferrer">Order on WhatsApp</a>
+          : <button disabled className="mt-8 w-full bg-neutral-800 px-7 py-4 text-neutral-400">Select a size to order</button>}
+      </div>
+    </section>
+  )
+}
+
+export const About = () => <>
+  <section className={wrap}>
+    <h1 className={h2}>Your vibe,<br />in ink</h1>
+    <div className="mt-10 grid gap-10 md:grid-cols-2">
+      <p className="text-xl leading-relaxed text-neutral-300">VIBEINK CLOTHING is a streetwear brand from Sri Lanka, made for people who dress like themselves. Bold graphics, easy fits and pieces you can wear your own way. Wear your vibe. Own your style.</p>
+      <Photo label="Brand story photo" className="aspect-[4/3]" />
+    </div>
+  </section>
+  <Instagram />
+</>
+
+export function Contact() {
+  const rows = [
+    ['WhatsApp', waLink('Hi VIBEINK! I have a question.'), BRAND.whatsapp && '+' + BRAND.whatsapp],
+    ['Email', BRAND.email && `mailto:${BRAND.email}`, BRAND.email],
+    ['Instagram', BRAND.instagram && `https://instagram.com/${BRAND.instagram}`, BRAND.instagram && '@' + BRAND.instagram],
+    ['Facebook', BRAND.facebook, BRAND.facebook && 'Visit page'],
+    ['TikTok', BRAND.tiktok, BRAND.tiktok && 'Visit profile'],
+  ]
+  return (
+    <section className={wrap}>
+      <h1 className={`${h2} mb-10`}>Talk to us</h1>
+      {rows.map(([name, href, text]) => <div key={name} className="flex justify-between gap-4 border-t border-white/20 py-6 text-xl">
+        <span className="font-extrabold">{name}</span>
+        {text ? <a href={href} target="_blank" rel="noreferrer" className="break-all hover:text-lime">{text}</a> : <span className="text-neutral-500">Coming soon</span>}
+      </div>)}
+    </section>
+  )
+}
