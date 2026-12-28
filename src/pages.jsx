@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BRAND, PRODUCTS, lkr, waLink } from './data'
 import { Grid, Photo, Instagram, primary, ghost, h2, wrap } from './components'
+import heroImg from './assets/1B8CB9F7-F8B3-4888-B970-8089EE9787FD.png'
 
 export function Home() {
   return <>
@@ -13,7 +14,7 @@ export function Home() {
         <p className="mt-6 max-w-md text-2xl font-extrabold">WEAR YOUR VIBE. OWN YOUR STYLE.</p>
         <div className="mt-8 flex flex-wrap gap-3"><a href="#/shop" className={primary}>Shop the collection</a><a href="#/about" className={ghost}>Our story</a></div>
       </div>
-      <Photo label="Campaign hero photo" className="aspect-[3/4] lg:col-span-5" />
+      <Photo  src={heroImg} label="Campaign hero photo" className="aspect-[3/4] lg:col-span-5" />
     </section>
     <div className="overflow-hidden bg-lime py-3 text-black" aria-hidden="true">
       <div className="marquee flex w-max font-display text-2xl uppercase">{[0, 1].map(i => <span key={i} className="whitespace-pre">{'Wear your vibe. Own your style.     '.repeat(4)}</span>)}</div>
