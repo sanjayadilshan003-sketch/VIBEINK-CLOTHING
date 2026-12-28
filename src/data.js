@@ -1,4 +1,4 @@
-import oversizedImg from './assets/---2972-a5b7046e9985.jpeg'
+import oversizedImg from './assets/29ecfcf1-9f70-05fe-2972-a5b7046e9985.jpeg'
   export const BRAND = {
   whatsapp: '94711822817',
   email: '',
