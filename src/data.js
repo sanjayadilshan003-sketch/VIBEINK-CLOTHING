@@ -1,4 +1,5 @@
 import oversizedImg from './assets/29ecfcf1-9f70-05fe-2972-a5b7046e9985.jpeg'
+import regularImg from './assets/IMG_4607.jpeg';
   export const BRAND = {
   whatsapp: '94711822817',
   email: 'vibeinkclothing@gmail.com',
@@ -20,6 +21,7 @@ export const PRODUCTS = [
   item('crop-raglan', 'Raglan Crop Top', 'Girls Crop Top', 2590, [BLACK, WHITE]),
   item('crop-two-tone', 'Two Tone Crop Top', 'Girls Crop Top', 2590, [BLACK, WHITE]),
 ]
+PRODUCTS[0].images = [regularImg];
 PRODUCTS[1].images = [oversizedImg]
 export const lkr = n => 'LKR ' + n.toLocaleString('en-LK')
 export const waLink = text => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(text)}`
