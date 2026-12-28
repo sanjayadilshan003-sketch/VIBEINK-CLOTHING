@@ -61,7 +61,7 @@ export function Product({ id }) {
   const [print, setPrint] = useState('A4')
   const [shot, setShot] = useState(0)
   if (!p) return <section className={wrap}><h1 className={h2}>Product not found</h1><a href="#/shop" className={`${primary} mt-8`}>Back to shop</a></section>
-  const prints = { A4: 1600, A3: 1800, A2: 2000 }
+  const prints = { A4: p.price, A3: p.price +200, A2: p.price +400 }
 const price = prints[print]
 const message = `Hi VIBEINK! I'd like to order:\n${p.name}\nColour: ${color}\nSize: ${size}\nBack print: ${print}\nQty: ${qty}\nTotal: ${lkr(price * qty)} (excl. delivery)\n${window.location.href}`
   const chip = on => `min-w-12 cursor-pointer border px-4 py-3 ${on ? 'border-lime text-lime' : 'border-white/30 hover:border-white'}`
