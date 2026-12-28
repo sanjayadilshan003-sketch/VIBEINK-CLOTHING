@@ -19,5 +19,6 @@ export const PRODUCTS = [
   item('crop-raglan', 'Raglan Crop Top', 'Girls Crop Top', 2590, [BLACK, WHITE]),
   item('crop-two-tone', 'Two Tone Crop Top', 'Girls Crop Top', 2590, [BLACK, WHITE]),
 ]
+PRODUCTS[1].images = ['/products/---2972-a5b7046e9985.jpeg']
 export const lkr = n => 'LKR ' + n.toLocaleString('en-LK')
 export const waLink = text => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(text)}`
