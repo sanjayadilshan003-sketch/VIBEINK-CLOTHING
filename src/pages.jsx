@@ -58,9 +58,11 @@ export function Product({ id }) {
   const [color, setColor] = useState(p?.colors[0].name)
   const [size, setSize] = useState(p?.sizes.length === 1 ? p.sizes[0] : '')
   const [qty, setQty] = useState(1)
-  const [shot, setShot] = useState(0)
+  const [print, setPrint] = useState('A4')
   if (!p) return <section className={wrap}><h1 className={h2}>Product not found</h1><a href="#/shop" className={`${primary} mt-8`}>Back to shop</a></section>
-  const message = `Hi VIBEINK! I'd like to order:\n${p.name}\nColour: ${color}\nSize: ${size}\nQty: ${qty}\nTotal: ${lkr(p.price * qty)} (excl. delivery)\n${window.location.href}`
+  const prints = { A4: 1600, A3: 1800, A2: 2000 }
+const price = prints[print]
+const message = `Hi VIBEINK! I'd like to order:\n${p.name}\nColour: ${color}\nSize: ${size}\nBack print: ${print}\nQty: ${qty}\nTotal: ${lkr(price * qty)} (excl. delivery)\n${window.location.href}`
   const chip = on => `min-w-12 cursor-pointer border px-4 py-3 ${on ? 'border-lime text-lime' : 'border-white/30 hover:border-white'}`
   return (
     <section className={`${wrap} grid gap-10 md:grid-cols-2`}>
@@ -69,11 +71,13 @@ export function Product({ id }) {
         {p.images.length > 1 && <div className="mt-2 flex gap-2">{p.images.map((s, i) => <button key={s} onClick={() => setShot(i)} className="w-20"><Photo src={s} label={`View ${i + 1}`} className="aspect-square" /></button>)}</div>}
       </div>
       <div className="self-start md:sticky md:top-24">
-        <a href="#/shop" className="text-neutral-400 hover:text-lime">Back to shop</a>
+        
         <h1 className="mt-4 font-display text-5xl uppercase md:text-6xl">{p.name}</h1>
-        <p className="mt-3 text-2xl text-lime">{lkr(p.price)}</p>
-        <p className="mt-8 mb-3">Colour: {color}</p>
-        <div className="flex gap-3">{p.colors.map(c => <button key={c.name} aria-label={c.name} aria-pressed={color === c.name} onClick={() => setColor(c.name)} style={{ background: c.hex }} className={`size-10 cursor-pointer rounded-full border border-white/40 ${color === c.name ? 'ring-2 ring-lime ring-offset-4 ring-offset-black' : ''}`} />)}</div>
+        <p className="mt-3 text-2xl text-lime">{lkr(price)}</p>
+        <p className="mt-8 mb-3">Colour</p>
+        <div className="flex flex-wrap gap-2">{p.colors.map(c => <button key={c.name} aria-pressed={color === c.name} onClick={() => setColor(c.name)} className={chip(color === c.name)}><span className="mr-2 inline-block h-3 w-3 rounded-full border border-white/40" style={{ background: c.hex }} />{c.name}</button>)}</div>
+        <p className="mt-8 mb-3">Back Print Size</p>
+<div className="flex flex-wrap gap-2">{Object.keys(prints).map(s => <button key={s} aria-pressed={print === s} onClick={() => setPrint(s)} className={chip(print === s)}>{s} - {lkr(prints[s])}</button>)}</div>
         <p className="mt-8 mb-3">Size</p>
         <div className="flex flex-wrap gap-2">{p.sizes.map(s => <button key={s} aria-pressed={size === s} onClick={() => setSize(s)} className={chip(size === s)}>{s}</button>)}</div>
         <div className="mt-8 flex items-center gap-4">Quantity
