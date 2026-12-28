@@ -65,6 +65,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-6 px-5">
         <p className="max-w-xs text-neutral-400">VIBEINK CLOTHING. Streetwear from Sri Lanka.</p>
         <nav className="flex gap-6">{LINKS.map(([t, h]) => <a key={h} href={h} className="hover:text-lime">{t}</a>)}</nav>
+        <div className="flex gap-6 text-sm"><a href="https://www.facebook.com/share/1FTHT7SAX2/?mibextid=wwXIfr" target="_blank" rel="noreferrer">Facebook</a><a href="https://www.tiktok.com/@vibeink_?_r=1&_t=ZS-9Cb4s0P14jM" target="_blank" rel="noreferrer">TikTok</a></div>
       </div>
       <p aria-hidden="true" className="mt-10 text-center font-display text-[25vw] leading-[.9] text-lime">VIBEINK</p>
     </footer>
