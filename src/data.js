@@ -13,7 +13,7 @@ const SIZES = ['S', 'M', 'L', 'XL']
 const item = (id, name, category, price, colors) =>
   ({ id, name, category, price, colors, sizes: SIZES, images: [] })
 export const PRODUCTS = [
-  item('regular-tee', 'Regular T-Shirt', 'Unisex', 3490, [BLACK, WHITE]),
+  item('regular-tee', 'Regular T-Shirt', 'Unisex', 1500, [BLACK, WHITE]),
   item('oversized-tee', 'Oversized T-Shirt', 'Unisex', 1600, [BLACK, WHITE]),
   item('raglan-tee', 'Raglan T-Shirt', 'Unisex', 3590, [BLACK, WHITE]),
   item('two-tone-tee', 'Two Tone T-Shirt', 'Unisex', 3590, [BLACK, WHITE]),
