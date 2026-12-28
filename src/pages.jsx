@@ -5,7 +5,7 @@ import heroImg from './assets/1B8CB9F7-F8B3-4888-B970-8089EE9787FD.png'
 
 export function Home() {
   return <>
-    <section className="relative isolate overflow-hidden mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:grid-cols-12 lg:items-end"> 
+    <section className="relative isolate overflow-hidden grid w-full gap-8 px-5 py-10 lg:grid-cols-12 lg:items-end lg:px-16">
       <video src="/920629826_1798447857931899.mp4" autoPlay muted loop playsInline className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60" />
       <div className="lg:col-span-7">
         <h1 className="font-display uppercase leading-[.92]">
