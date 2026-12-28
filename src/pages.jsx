@@ -5,7 +5,8 @@ import heroImg from './assets/1B8CB9F7-F8B3-4888-B970-8089EE9787FD.png'
 
 export function Home() {
   return <>
-    <section className="mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:grid-cols-12 lg:items-end">
+    <section className="relative isolate overflow-hidden mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:grid-cols-12 lg:items-end"> 
+      <img src={heroImg} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-50" />
       <div className="lg:col-span-7">
         <h1 className="font-display uppercase leading-[.92]">
           <span className="block text-[27vw] lg:text-[13rem]">Vibe</span>
@@ -14,7 +15,7 @@ export function Home() {
         <p className="mt-6 max-w-md text-2xl font-extrabold">WEAR YOUR VIBE. OWN YOUR STYLE.</p>
         <div className="mt-8 flex flex-wrap gap-3"><a href="#/shop" className={primary}>Shop the collection</a><a href="#/about" className={ghost}>Our story</a></div>
       </div>
-      <Photo  src={heroImg} label="Campaign hero photo" className="aspect-[3/4] lg:col-span-5" />
+      
     </section>
     <div className="overflow-hidden bg-lime py-3 text-black" aria-hidden="true">
       <div className="marquee flex w-max font-display text-2xl uppercase">{[0, 1].map(i => <span key={i} className="whitespace-pre">{'Wear your vibe. Own your style.     '.repeat(4)}</span>)}</div>
