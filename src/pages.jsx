@@ -59,6 +59,7 @@ export function Product({ id }) {
   const [size, setSize] = useState(p?.sizes.length === 1 ? p.sizes[0] : '')
   const [qty, setQty] = useState(1)
   const [print, setPrint] = useState('A4')
+  const [shot, setShot] = useState(0)
   if (!p) return <section className={wrap}><h1 className={h2}>Product not found</h1><a href="#/shop" className={`${primary} mt-8`}>Back to shop</a></section>
   const prints = { A4: 1600, A3: 1800, A2: 2000 }
 const price = prints[print]
