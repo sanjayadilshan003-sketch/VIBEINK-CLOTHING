@@ -25,5 +25,6 @@ export const PRODUCTS = [
 PRODUCTS[0].images = [regularImg];
 PRODUCTS[1].images = [oversizedImg]
 PRODUCTS[2].images = [raglanImg];
+PRODUCTS[2].price = 1600;
 export const lkr = n => 'LKR ' + n.toLocaleString('en-LK')
 export const waLink = text => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(text)}`
