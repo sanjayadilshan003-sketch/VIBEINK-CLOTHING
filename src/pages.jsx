@@ -24,6 +24,19 @@ export function Home() {
       <div className="mb-10 flex items-end justify-between gap-4"><h2 className={h2}>The line-up</h2><a href="#/shop" className="font-semibold underline hover:text-lime">View all</a></div>
       <Grid items={PRODUCTS.slice(0, 4)} />
     </section>
+    <section className="mx-auto max-w-7xl px-5 pb-16">
+  <div className="rounded-3xl bg-black px-6 py-12 text-center text-white">
+    <p className="text-xs uppercase tracking-[0.3em] text-white/60">Customized Tees</p>
+    <h2 className="mt-3 text-3xl font-bold uppercase">Customize Your Own Design</h2>
+    <p className="mx-auto mt-4 max-w-xl text-white/70">Oyagema design eka T-shirt ekakata print karaganna. Design eka ewanna, color ekai size ekai thoranna, api print karala ewanawa.</p>
+    <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm">
+      <span className="rounded-full border border-white/30 px-4 py-2">1. Design eka ewanna</span>
+      <span className="rounded-full border border-white/30 px-4 py-2">2. Color + Size thoranna</span>
+      <span className="rounded-full border border-white/30 px-4 py-2">3. Api print karanawa</span>
+    </div>
+    <a href={walink('Hi VIBEINK, mata customized T-shirt ekak hadaganna one')} target="_blank" className="mt-8 inline-block rounded-full bg-white px-8 py-3 font-semibold text-black">WhatsApp eken Design eka Ewanna</a>
+  </div>
+</section>
     <Instagram />
   </>
 }
