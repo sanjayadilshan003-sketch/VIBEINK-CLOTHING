@@ -34,7 +34,7 @@ export function Home() {
       <span className="rounded-full border border-white/30 px-4 py-2">2. Color + Size thoranna</span>
       <span className="rounded-full border border-white/30 px-4 py-2">3. Api print karanawa</span>
     </div>
-    <a href={walink('Hi VIBEINK, mata customized T-shirt ekak hadaganna one')} target="_blank" className="mt-8 inline-block rounded-full bg-white px-8 py-3 font-semibold text-black">WhatsApp eken Design eka Ewanna</a>
+    <a href={waLink('Hi VIBEINK, mata customized T-shirt ekak hadaganna one')} target="_blank" className="mt-8 inline-block rounded-full bg-white px-8 py-3 font-semibold text-black">WhatsApp eken Design eka Ewanna</a>
   </div>
 </section>
     <Instagram />
