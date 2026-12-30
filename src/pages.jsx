@@ -146,7 +146,22 @@ export const About = () => <>
       <Photo label="Brand story photo" className="aspect-[4/3]" />
     </div>
   </section>
-  <Instagram />
+  <section className={wrap}>
+  <h2 className="text-3xl font-black uppercase tracking-tight">The Vibe Ink Way</h2>
+  <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {[
+      ["Bold Graphic Tees", "Eye-catching designs with a strong look."],
+      ["Printed in Sri Lanka", "Every tee is printed locally with care."],
+      ["Premium 220 GSM Cotton", "Thick, comfortable fabric made to last."],
+      ["Since 2026", "A new Sri Lankan streetwear label, just getting started."],
+    ].map(([title, text]) => (
+      <div key={title} className="rounded-2xl border border-neutral-800 bg-neutral-900 p-6">
+        <h3 className="font-black uppercase">{title}</h3>
+        <p className="mt-2 text-neutral-400">{text}</p>
+      </div>
+    ))}
+  </div>
+</section>
 </>
 
 export function Contact() {
