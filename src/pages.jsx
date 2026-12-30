@@ -37,7 +37,22 @@ export function Home() {
     <a href={waLink('Hi VIBEINK, I want a customized T-shirt')} target="_blank" className="mt-8 inline-block rounded-full bg-white px-8 py-3 font-semibold text-black">Send Your Design on WhatsApp</a>
   </div>
 </section>
-    <Instagram />
+    <section className={wrap}>
+  <h2 className={h2}>Shop With Confidence</h2>
+  <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {[
+      ['Islandwide Delivery', 'LKR 500 delivery fee. Delivered to your doorstep within 3 working days.'],
+      ['Bank Transfer', 'Pay securely via bank transfer to confirm your order.'],
+      ['Order on WhatsApp', 'Send us a message to place your order easily.'],
+      ['Premium 220 GSM Cotton', 'Thick, high-quality cotton fabric with long-lasting prints.']
+    ].map(([t, d]) => (
+      <div key={t} className="border border-white/20 p-6">
+        <h3 className="font-display text-2xl uppercase">{t}</h3>
+        <p className="mt-3 text-white/70">{d}</p>
+      </div>
+    ))}
+  </div>
+</section>
   </>
 }
 
