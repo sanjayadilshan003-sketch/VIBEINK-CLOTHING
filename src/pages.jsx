@@ -109,6 +109,24 @@ const message = `Hi VIBEINK! I'd like to order:\n${p.name}\nColour: ${color}\nSi
 <div className="flex flex-wrap gap-2">{Object.keys(prints).map(s => <button key={s} aria-pressed={print === s} onClick={() => setPrint(s)} className={chip(print === s)}>{s} - {lkr(prints[s])}</button>)}</div>
         <p className="mt-8 mb-3">Size</p>
         <div className="flex flex-wrap gap-2">{p.sizes.map(s => <button key={s} aria-pressed={size === s} onClick={() => setSize(s)} className={chip(size === s)}>{s}</button>)}</div>
+        <details className="mt-6 border border-white/20">
+  <summary className="cursor-pointer p-4 uppercase">Size Chart (Inches)</summary>
+  <div className="space-y-6 p-4 pt-0">
+    {[
+      ['Regular Fit', [['S', 18, 25], ['M', 19, 26], ['L', 20, 27], ['XL', 21, 28]]],
+      ['Oversized Fit', [['S', 22, 27], ['M', 23, 28], ['L', 24, 29], ['XL', 25, 30]]]
+    ].map(([fit, rows]) => (
+      <div key={fit}>
+        <h3 className="mb-2 uppercase">{fit}</h3>
+        <table className="w-full text-left text-sm">
+          <thead><tr className="text-white/60"><th className="py-1">Size</th><th>Chest</th><th>Length</th></tr></thead>
+          <tbody>{rows.map(([s, c, l]) => <tr key={s} className="border-t border-white/10"><td className="py-1">{s}</td><td>{c}"</td><td>{l}"</td></tr>)}</tbody>
+        </table>
+      </div>
+    ))}
+    <p className="text-sm text-white/60">Measurements may vary by 0.5 inch.</p>
+  </div>
+</details>
         <div className="mt-8 flex items-center gap-4">Quantity
           <button aria-label="Decrease quantity" className={chip()} onClick={() => setQty(Math.max(1, qty - 1))}>−</button><span>{qty}</span>
           <button aria-label="Increase quantity" className={chip()} onClick={() => setQty(qty + 1)}>+</button>
